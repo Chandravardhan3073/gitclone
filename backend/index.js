@@ -20,27 +20,36 @@ yargs(hideBin(process.argv))
         type: "string",
       });
     },
-    (argv)=>{
+    (argv) => {
       addRepo(argv.file);
-    },
+    }
   )
-  .command("commit <message>", "Commit the staged files", (yargs) => {
-    yargs.positional("message", {
-      describe: "Commit message",
-      type: "string",
-    });
-  },commitRepo)
-  .command("push","push commits to S3",{},pushRepo)
-  .command("pull","Pull commits from S3",pullRepo)
-  .command("revert <commitID>",
-     "Revert to a specific commit",
-    (yargs) =>{
-      yargs.positional("commitID",{
-        describe : "Commit ID to revert to",
-        type :"string",
+  .command(
+    "commit <message>",
+    "Commit the staged files",
+    (yargs) => {
+      yargs.positional("message", {
+        describe: "Commit message",
+        type: "string",
       });
     },
-    revertRepo
+    (argv) => {
+      commitRepo(argv.message);
+    }
+  )
+
+  .command("push", "push commits to S3", {}, pushRepo)
+  .command("pull", "Pull commits from S3", pullRepo)
+  .command(
+    "revert <commitID>",
+    "Revert to a specific commit",
+    (yargs) => {
+      yargs.positional("commitID", {
+        describe: "Commit ID to revert to",
+        type: "string",
+      });
+    },
+    revertRepo,
   )
   .demandCommand(1, "You need atleast one command")
   .help().argv;
